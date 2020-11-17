@@ -1,7 +1,7 @@
 # For more info about the Experiment go to https://wiki.jlab.org/ciswiki/index.php/Bubble_Chamber
 
-Below is tests of modifications to existing bubble code which can be found here https://github.com/gemc/detectors<br/>
-The current directions can be found on the JLab wiki at https://wiki.jlab.org/ciswiki/index.php/Simulations_and_Backgrounds under the g**emc - Now (Fall 2015)** section. The below steps are a modification/update of those instructions.<br/>
+Original code can be found here https://github.com/gemc/detectors <br/>
+The current directions can be found on the JLab wiki at https://wiki.jlab.org/ciswiki/index.php/Simulations_and_Backgrounds under the **gemc - Now (Fall 2015)** section. The below steps are a modification/update of those instructions.<br/>
 
 Very much a work in progress!
 
@@ -9,7 +9,7 @@ Very much a work in progress!
 
 ## Using Geant4 Monte Carlo GEMC (2020)
 
-To try on interactive farm at JLab
+To try on the interactive farm at JLab
 1. ssh ifarm<br/>
 for external user do<br/>
 `ssh -Y <user>@login.jlab.org`<br/>
