@@ -35,10 +35,40 @@ output should look something like<br/>
 7. The bubble chamber is in the injector folder<br/>
 `cd detectors/injector/`
 
-8. All of the pearl files need to have a line changed<br/>
-     uncomment use lib ("$ENV{GEMC}/api/perl");<br/>
-     comment out use lib ("$ENV{GEMC}/io"); <br/>
-    
-    There are some missing files bubble__*.txt 
-    ...
+8. Modify geometry.pl do<br/>
+`nano geometry.pl`<br/>
+uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
+comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>     
+Save changes by exiting nano (Ctrl-x) and saving the buffer (y) overwriting the old version<br/>
 
+9. You can now do<br/>
+`./geometry.pl config.dat`<br/>    
+
+10. Modify bubble.gcard do <br/>
+`nano bubble.gcard`<br/>
+The gcard holds most of the variables relevant to a beam simulation. On line 5 you can change the beam momentum values, where it has the following format<br/>
+`<option name="BEAM_P"     value"beam_particle, beam_momentum, beam_angle_theta, beam_angle_phi"/>`<br/>
+for example<br/>
+`<option name="BEAM_P"     value"e-, 8.00*MeV, -1.90*mrad, -3.42*mrad"/>`<br/>
+On line 6 you can define the beam spread (format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
+On line 7 you can define the beam vertex (format is `value="(x_pos, y_pos, z_pos)pos_unit"`)<br/>
+On line 12 you can define the name and location for the output file.<br/>
+
+11. To check overlaps do<br/>
+`gemc bubble.gcard -USE_GUI=0 -CHECK_OVERLAPS=10`<br/>
+
+12. To print physics summary:<br/>
+`gemc bubble.gcard -PHYS_VERBOSITY=10`<br/>
+
+13. To run the GEMC GUI do<br/>
+`gemc bubble.gcard -USE_GUI=2`<br/>
+Two windows should open, one will show a visualization of the geometry and the other will have the GEMC GUI control panel. In the GEMC GUI control panel if you click on generator you can see the beam parameters in addition to setting a number of events and running a simulation with the run botton. If you click on G4Dialog, you get the standard Geant4 command line where you can run G4 commands. For example
+to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of given length and colour – x, y and z will be red, green and blue)<br/>
+
+14. To run a simulation in batch mode with 1 million events<br/>
+`gemc bubble.gcard -USE_GUI=0 -N=1000000 -PRINT_EVENT=100000`<br/>
+
+15. To convert the output file from ".ev" to a root file ".root" do<br/>
+`bank.pl config.dat`<br/>
+`hit.pl config.dat`<br/>
+`$BANKS/bin/evio2root -INPUTF=<outputfile>.ev -B=bubble`<br/>
