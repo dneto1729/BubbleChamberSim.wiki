@@ -39,7 +39,6 @@ output should look something like<br/>
 `nano geometry.pl`<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
 comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>     
-Save changes by exiting nano (Ctrl-x) and saving the buffer (y) overwriting the old version<br/>
 
 9. You can now do<br/>
 `./geometry.pl config.dat`<br/>    
@@ -52,7 +51,7 @@ for example<br/>
 `<option name="BEAM_P"     value"e-, 8.00*MeV, -1.90*mrad, -3.42*mrad"/>`<br/>
 On line 6 you can define the beam spread (format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
 On line 7 you can define the beam vertex (format is `value="(x_pos, y_pos, z_pos)pos_unit"`)<br/>
-On line 12 you can define the name and location for the output file.<br/>
+On line 12 you can define the name and location for the out.ev output file<br/>
 
 11. To check overlaps do<br/>
 `gemc bubble.gcard -USE_GUI=0 -CHECK_OVERLAPS=10`<br/>
@@ -68,7 +67,14 @@ to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of giv
 14. To run a simulation in batch mode with 1 million events<br/>
 `gemc bubble.gcard -USE_GUI=0 -N=1000000 -PRINT_EVENT=100000`<br/>
 
-15. To convert the output file from ".ev" to a root file ".root" do<br/>
+15. To convert the output file from ".ev" to a root file ".root" first you setup the Bank for evio2root to use. There are two perl scripts bank.pl and hit.pl which must be modified similar to step 8.<br/>
+uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
+comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>
+then do<br/>  
 `bank.pl config.dat`<br/>
 `hit.pl config.dat`<br/>
-`$BANKS/bin/evio2root -INPUTF=<outputfile>.ev -B=bubble`<br/>
+These two perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter.Then to convert the out.ev to a root file do<br/>
+`$BANKS/bin/evio2root -INPUTF=out.ev -B=bubble`<br/>
+which will generate a root file out.root. If you set-up the Banks files correctly the root file should have a TTree bubble with four leafs detId, kinE, pid, hitn.<br/>
+
+16. ...
