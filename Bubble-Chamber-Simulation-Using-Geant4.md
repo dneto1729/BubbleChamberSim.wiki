@@ -71,8 +71,7 @@ to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of giv
 
 15a. To convert the output file from ".ev" to a root file ".root" first you setup the Bank for evio2root to use. There are two perl scripts bank.pl and hit.pl which must be modified similar to step 8.<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
-comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>
-then do<br/>  
+comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");` then do<br/>  
 `bank.pl config.dat`<br/>
 `hit.pl config.dat`<br/>
 These two perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter.Then to convert the out.ev to a root file do<br/>
