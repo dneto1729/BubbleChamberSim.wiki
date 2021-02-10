@@ -102,3 +102,5 @@ On line 12 you can define the name and location for the out.ev output file<br/>
 This tells GEMC to load the CAD files in the cad/ directory<br/>
 
 11b. The gxml file inside of the cad directory holds the properties of the volumes described by the ply files. Modify this file to change the position, angle, color, composition or other G4 properties of the volumes. In order to track particles, at least one element must be given a sensitivity, hitType and identifier option defined in the gxml file as well. See [GEMC documentation](https://gemc.jlab.org/gemc/html/documentation/gdmlCadFactories.html) for more info.
+
+## Running on the Batch Farm
