@@ -103,4 +103,29 @@ This tells GEMC to load the CAD files in the cad/ directory<br/>
 
 11b. The gxml file inside of the cad directory holds the properties of the volumes described by the ply files. Modify this file to change the position, angle, color, composition or other G4 properties of the volumes. In order to track particles, at least one element must be given a sensitivity, hitType and identifier option defined in the gxml file as well. See [GEMC documentation](https://gemc.jlab.org/gemc/html/documentation/gdmlCadFactories.html) for more info.
 
-## Running on the Batch Farm
+### Running on the Batch Farm <br/>
+
+Bubble experiment is set up for farm use with 500GB work storage; please use project bubble for your jobs (Group account: accelerator). Permissions are restricted for accelerator group, you can submit a request to the JLab help desk so they can make a user directory for you in /work/accel/bubble .<br/>
+
+1.`cd /work/accel/bubble/<user>`<br/>
+
+2. Create a folder to store the gcards `mkdir cards`<br/>
+
+3. Create a folder to store the output of the simulations `mkdir output`<br/>
+
+4. `git clone https://github.com/maureeungaro/analysis.git`<br/>
+
+5. `cd analysis/farm/gemc`<br/>
+
+6. Modify file _Master_<br/> 
+The only things you should need to modify are under `# Parameters set by user`<br/>
+`GCARDSD` sets the path to the gcards you want to run over, path is absolute<br/>
+`NEVENTS` sets the number of G4 events to run<br/>
+`MULTI_JOBS` sets the number of parallel jobs to run (this is per gcard)<br/>
+`OUTPUTD` sets the path where the ouput files will be stored, path is absolute<br/>
+`DEBUG` "yes" will print out the jsub file, "no" will submit the job to the batch farm<br/>
+`EXPSD` contains the path for the detector definitions, path is absolute<br/>
+`INPUTFILES` should be sent to "none" for interal generator<br/>
+
+7. Run _Master_ script to submit your jobs `./Master`<br/>
+
