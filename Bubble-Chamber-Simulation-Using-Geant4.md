@@ -63,7 +63,7 @@ On line 12 you can define the name and location for the out.ev output file<br/>
 
 13a. To run the GEMC GUI do<br/>
 `gemc bubble.gcard -USE_GUI=2`<br/>
-Two windows should open, one will show a visualization of the geometry and the other will have the GEMC GUI control panel. In the GEMC GUI control panel if you click on generator you can see the beam parameters in addition to setting a number of events and running a simulation with the run botton. If you click on G4Dialog, you get the standard Geant4 command line where you can run G4 commands. For example
+Two windows should open, one will show a visualization of the geometry and the other will have the GEMC GUI control panel. In the GEMC GUI control panel if you click on generator you can see the beam parameters in addition to setting a number of events and running a simulation with the run button. If you click on G4Dialog, you get the standard Geant4 command line where you can run G4 commands. For example
 to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of given length and colour – x, y and z will be red, green and blue)<br/>
 
 14a. To run a simulation in batch mode with 1 million events<br/>
@@ -74,9 +74,9 @@ uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/ap
 comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");` then do<br/>  
 `bank.pl config.dat`<br/>
 `hit.pl config.dat`<br/>
-These two perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter.Then to convert the out.ev to a root file do<br/>
+These two Perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter. Then to convert the out.ev to a root file do<br/>
 `$BANKS/bin/evio2root -INPUTF=out.ev -B=bubble`<br/>
-which will generate a root file out.root. If you set-up the Banks files correctly the root file should have a TTree bubble with four leafs detId, kinE, pid, hitn.<br/>
+which will generate a root file out.root. If you set up the Banks files correctly the root file should have a TTree bubble with four leafs detId, kinE, pid, hitn.<br/>
 
 16a. Inside of the injectors directory is a ROOT macro named "bubbleFlux.C". By default it is set to open the ROOT file "out.root" and perform the analysis to determine the normalized number of gamma rays in the bubble cell. Modify the ROOT macro as needed and run by doing<br/>
 `root -X bubbleFlux.C`<br/>
@@ -98,7 +98,7 @@ On line 7 you can define the beam vertex (format is `value="(x_pos, y_pos, z_pos
 On line 12 you can define the name and location for the out.ev output file<br/>
 
 10b. In order for GEMC to load the ply files double check that the gcard contains a line with<br/>
-`<detector name="cad/" factor="CAD"/>`<br/>
+`<detector name="cad/" factory="CAD"/>`<br/>
 This tells GEMC to load the CAD files in the cad/ directory<br/>
 
 11b. The gxml file inside of the cad directory holds the properties of the volumes described by the ply files. Modify this file to change the position, angle, color, composition or other G4 properties of the volumes. In order to track particles, at least one element must be given a sensitivity, hitType and identifier option defined in the gxml file as well. See [GEMC documentation](https://gemc.jlab.org/gemc/html/documentation/gdmlCadFactories.html) for more info.
