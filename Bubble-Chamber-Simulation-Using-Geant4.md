@@ -129,3 +129,26 @@ The only things you should need to modify are under `# Parameters set by user`<b
 
 7. Run _Master_ script to submit your jobs `./Master`<br/>
 
+
+### Getting Position Data or Other Particle Data <br/>
+
+See [GEMC page on Hit and Sensitivity](https://gemc.jlab.org/gemc/html/documentation/hitDefinition.html?highlight=sensitivity) for more information and a list of variables.
+
+1. By default the bank file is set up to give the kinetic energy and identity of the particle that "hits" one of the two detector elements (detId 1 = radiator flux and detId 2 = bubble cell). If we want additional information, like position data, we can modify the bank file. <br/>
+
+2. Open the bank.py file <br/>
+`nano bank.pl` <br/>
+
+3. Look at ```sub define_bank``` function. To get the x and y position data (in the local reference frame) we can add in the lines <br/>
+`insert_bank_variable(\%configuration, $bankname, "avg_lx",     11,  "Dd", "Average X position in local reference system");`
+`insert_bank_variable(\%configuration, $bankname, "avg_ly",     12,  "Dd", "Average Y position in local reference system");`
+save the modified bank.pl file.<br/>
+
+4. Rebuild the bubble__bank.txt file<br/>
+`./bank.pl config.dat`<br/>
+
+5. Now we need to add one line to our gcard. Open the bubble gcard<br/>
+`nano bubble.gcard`<br/>
+
+6. Add in the option<br/>
+`<option name="INTEGRATEDRAW" value="bubble"/>`<br/>
