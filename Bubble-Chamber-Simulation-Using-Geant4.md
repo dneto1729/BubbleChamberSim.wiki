@@ -140,9 +140,9 @@ See [GEMC page on Hit and Sensitivity](https://gemc.jlab.org/gemc/html/documenta
 `nano bank.pl` <br/>
 
 3. Look at ```sub define_bank``` function. To get the x and y position data (in the local reference frame) we can add in the lines <br/>
-`insert_bank_variable(\%configuration, $bankname, "avg_lx",     11,  "Dd", "Average X position in local reference system");`
-`insert_bank_variable(\%configuration, $bankname, "avg_ly",     12,  "Dd", "Average Y position in local reference system");`
-save the modified bank.pl file.<br/>
+`insert_bank_variable(\%configuration, $bankname, "avg_lx",     11,  "Dd", "Average X position in local reference system");`<br/>
+`insert_bank_variable(\%configuration, $bankname, "avg_ly",     12,  "Dd", "Average Y position in local reference system");`<br/>
+then save the modified bank.pl file.<br/>
 
 4. Rebuild the bubble__bank.txt file<br/>
 `./bank.pl config.dat`<br/>
