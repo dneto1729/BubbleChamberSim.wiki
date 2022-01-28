@@ -152,3 +152,6 @@ then save the modified bank.pl file.<br/>
 
 6. Add in the option<br/>
 `<option name="INTEGRATEDRAW" value="bubble"/>`<br/>
+
+7. To add the new "RAW BANKS" to the root file, when converting from evio do<br/>
+`$BANKS/bin/evio2root -INPUTF=out.ev -B=bubble -R=bubble`<br/>
