@@ -71,7 +71,7 @@ to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of giv
 14a. To run a simulation in batch mode with 1 million events<br/>
 `gemc bubble.gcard -USE_GUI=0 -N=1000000 -PRINT_EVENT=100000`<br/>
 
-15a. To convert the output file from ".ev" to a root file ".root" first you setup the Bank for evio2root to use. There are two perl scripts bank.pl and hit.pl which must be modified similar to step 8.<br/>
+15a. To convert the output file from ".ev" to a root file ".root" first you setup the Bank for evio2root to use. There are two perl scripts bank.pl and hit.pl which may need to be modified similar to step 8a.<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
 comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");` then do<br/>  
 `bank.pl config.dat`<br/>
