@@ -98,8 +98,8 @@ You may need to inspect the relevant ".py" or ".pl" file to make sure they use t
 `ls cad/`<br/>
 there should be several ply files and one gxml file.<br/> 
 
-9b. Modify bubble.gcard do <br/>
-`nano bubble.gcard`<br/>
+9b. Modify bubble_example.gcard do <br/>
+`nano bubble_example.gcard`<br/>
 The gcard holds most of the variables relevant to a beam simulation. On line 5 you can change the beam momentum values, where it has the following format<br/>
 `<option name="BEAM_P"     value"beam_particle, beam_momentum, beam_angle_theta, beam_angle_phi"/>`<br/>
 for example<br/>
