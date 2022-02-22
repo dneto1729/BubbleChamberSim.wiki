@@ -22,23 +22,25 @@ for c shell do<br/>
 for bash do<br/>
 `source /site/12gev_phys/softenv.sh 2.4`<br/>
 
-3. can double check environment loaded correctly, for example<br/>
+3. You can double check the environment loaded correctly, for example<br/>
 `which gemc` <br/>
 output should look something like<br/>
  `$ /site/12gev_phys/2.4/Linux_CentOS7.7.1908-gcc9.2.0/gemc/2.8/gemc`
 
 4. `mkdir /group/bubble/<user>`
 5. `cd /group/bubble/<user>`
-6. pull detector files from git via<br/>
-`git clone https://github.com/gemc/detectors`
-
-7. The bubble chamber is in the injector folder<br/>
-`cd detectors/injector/`
 
 ## Running With The Old Geometry (2015)</br>
 
-8a. Modify geometry.pl do<br/>
+6a. pull detector files from git via<br/>
+`git clone https://github.com/gemc/detectors`
+
+7a. The bubble chamber is in the injector folder<br/>
+`cd detectors/injector/`
+
+8a. Verify the files are setup to use the correct location for Perl in geometry.pl do<br/>
 `nano geometry.pl`<br/>
+if needed, for example if working on JLab farm<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
 comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>     
 
@@ -83,6 +85,15 @@ which will generate a root file out.root. If you set up the Banks files correctl
 
 ## Running With The New Geometry (2020) <br/>
 
+6b. pull detector files from git via<br/>
+`git clone https://github.com/dneto1729/BubbleChamberSim`
+
+7b. At the moment, there are generating files for Python and Perl. For example, to generate the bubble__geometry.txt file do either<br/>
+`python geometry.py config.dat`<br/>
+or<br/>
+`./geometry.pl config.dat`<br/>
+You may need to inspect the relevant ".py" or ".pl" file to make sure they use the correct path for your version of Python or Perl.<br/>
+
 8b. Verify inside of the injectors directory there is a directory named "cad" and check its contents<br/>
 `ls cad/`<br/>
 there should be several ply files and one gxml file.<br/> 
@@ -101,11 +112,13 @@ On line 12 you can define the name and location for the out.ev output file<br/>
 `<detector name="cad/" factory="CAD"/>`<br/>
 This tells GEMC to load the CAD files in the cad/ directory<br/>
 
-11b. The gxml file inside of the cad directory holds the properties of the volumes described by the ply files. Modify this file to change the position, angle, color, composition or other G4 properties of the volumes. In order to track particles, at least one element must be given a sensitivity, hitType and identifier option defined in the gxml file as well. See [GEMC documentation](https://gemc.jlab.org/gemc/html/documentation/gdmlCadFactories.html) for more info.
+11b. The gxml file inside of the cad directory holds the properties of the volumes described by the ply files. Modify this file to change the position, angle, color, composition, or other G4 properties of the volumes. In order to track particles, at least one element must be given a sensitivity, hitType and identifier option defined in the gxml file as well. See [GEMC documentation](https://gemc.jlab.org/gemc/html/documentation/gdmlCadFactories.html) for more info.
 
 ### Running on the Batch Farm <br/>
 
 Bubble experiment is set up for farm use with 500GB work storage; please use project bubble for your jobs (Group account: accelerator). Permissions are restricted for accelerator group, you can submit a request to the JLab help desk so they can make a user directory for you in /work/accel/bubble .<br/>
+
+**Warning**: Below instructions will soon be out of date. JLab is moving from the older Auger/Swif1 batch system on the farm to a Slurm/Swif2 setup. Submitting jobs with Slurm (which accepts a bash script like input file) should be reasonably straightforward to follow. However, the instructions below will be updated soon to reflect the usage for the newer batch system.<br/>
 
 1.`cd /work/accel/bubble/<user>`<br/>
 
@@ -122,26 +135,26 @@ The only things you should need to modify are under `# Parameters set by user`<b
 `GCARDSD` sets the path to the gcards you want to run over, path is absolute<br/>
 `NEVENTS` sets the number of G4 events to run<br/>
 `MULTI_JOBS` sets the number of parallel jobs to run (this is per gcard)<br/>
-`OUTPUTD` sets the path where the ouput files will be stored, path is absolute<br/>
+`OUTPUTD` sets the path where the output files will be stored, path is absolute<br/>
 `DEBUG` "yes" will print out the jsub file, "no" will submit the job to the batch farm<br/>
 `EXPSD` contains the path for the detector definitions, path is absolute<br/>
-`INPUTFILES` should be sent to "none" for interal generator<br/>
+`INPUTFILES` should be sent to "none" for internal generator<br/>
 
 7. Run _Master_ script to submit your jobs `./Master`<br/>
 
 
 ### Getting Position Data or Other Particle Data <br/>
 
-See [GEMC page on Hit and Sensitivity](https://gemc.jlab.org/gemc/html/documentation/hitDefinition.html?highlight=sensitivity) for more information and a list of variables.
+See [GEMC page on Hit and Sensitivity](https://gemc.jlab.org/gemc/html/documentation/hitDefinition.html?highlight=sensitivity) for more information and a list of variables. Be advised, recording RAW variables will cause files to grow in size.
 
 1. By default the bank file is set up to give the kinetic energy and identity of the particle that "hits" one of the two detector elements (detId 1 = radiator flux and detId 2 = bubble cell). If we want additional information, like position data, we can modify the bank file. <br/>
 
 2. Open the bank.py file <br/>
 `nano bank.pl` <br/>
 
-3. Look at ```sub define_bank``` function. To get the x and y position data (in the local reference frame) we can add in the lines <br/>
-`insert_bank_variable(\%configuration, $bankname, "avg_lx",     11,  "Dd", "Average X position in local reference system");`<br/>
-`insert_bank_variable(\%configuration, $bankname, "avg_ly",     12,  "Dd", "Average Y position in local reference system");`<br/>
+3. Look at ```sub define_bank``` function. To get the x and y position data (in the global reference frame) we can add in the lines <br/>
+`insert_bank_variable(\%configuration, $bankname, "avg_x",     8,  "Dd", "Average X position in global reference system (mm)");`<br/>
+`insert_bank_variable(\%configuration, $bankname, "avg_y",     9,  "Dd", "Average Y position in global reference system");`<br/>
 then save the modified bank.pl file.<br/>
 
 4. Rebuild the bubble__bank.txt file<br/>
