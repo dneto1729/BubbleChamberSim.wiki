@@ -78,7 +78,7 @@ comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`
 `hit.pl config.dat`<br/>
 These two Perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter. Then to convert the out.ev to a root file do<br/>
 `$BANKS/bin/evio2root -INPUTF=out.ev -B=bubble`<br/>
-which will generate a root file out.root. If you set up the Banks files correctly the root file should have a TTree bubble with four leafs detId, kinE, pid, hitn.<br/>
+which will generate a root file out.root. If you set up the Banks files correctly the root file should have a TTree named "bubble" with four leafs detId, kinE, pid, hitn. In addition the root file should have another TTree named "generated" which has leaves corresponding to the physical variables of the generated electrons.<br/>
 
 16a. Inside of the injectors directory is a ROOT macro named "bubbleFlux.C". By default it is set to open the ROOT file "out.root" and perform the analysis to determine the normalized number of gamma rays in the bubble cell. Modify the ROOT macro as needed and run by doing<br/>
 `root -X bubbleFlux.C`<br/>
