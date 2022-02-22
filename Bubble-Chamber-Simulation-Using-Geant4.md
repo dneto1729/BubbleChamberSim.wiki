@@ -94,7 +94,7 @@ or<br/>
 `./geometry.pl config.dat`<br/>
 You may need to inspect the relevant ".py" or ".pl" file to make sure they use the correct path for your version of Python or Perl.<br/>
 
-8b. Verify inside of the injectors directory there is a directory named "cad" and check its contents<br/>
+8b. Verify inside of the working directory there is a directory named "cad" and check its contents<br/>
 `ls cad/`<br/>
 there should be several ply files and one gxml file.<br/> 
 
