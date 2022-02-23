@@ -40,22 +40,23 @@ output should look something like<br/>
 
 8a. Verify the files are setup to use the correct location for Perl in geometry.pl do<br/>
 `nano geometry.pl`<br/>
-if needed, for example if working on JLab farm<br/>
+if needed, for example if working on JLab farm you may have to<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
 comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>     
 
-9a. You can now do<br/>
+9a.To build the geomerty do<br/>
 `./geometry.pl config.dat`<br/>    
 
 10a. Modify bubble.gcard do <br/>
 `nano bubble.gcard`<br/>
-The gcard holds most of the variables relevant to a beam simulation. On line 5 you can change the beam momentum values, where it has the following format<br/>
+The gcard holds most of the variables relevant to a beam simulation. One of the lines will have the "BEAM_P" defined. Here you can change the beam momentum values, where it has the following format<br/>
 `<option name="BEAM_P"     value"beam_particle, beam_momentum, beam_angle_theta, beam_angle_phi"/>`<br/>
 for example<br/>
 `<option name="BEAM_P"     value"e-, 8.00*MeV, -1.90*mrad, -3.42*mrad"/>`<br/>
-On line 6 you can define the beam spread (format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
-On line 7 you can define the beam vertex (format is `value="(x_pos, y_pos, z_pos)pos_unit"`)<br/>
-On line 12 you can define the name and location for the out.ev output file<br/>
+Looking at the gcard you should see several more options you can change or modify as needed.<br/> 
+The beam spread, format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
+The beam vertex, format is `value="(x_pos, y_pos, z_pos)pos_unit"`<br/>
+Or the name and location for the out.ev output file<br/>
 
 11a. To check overlaps do<br/>
 `gemc bubble.gcard -USE_GUI=0 -CHECK_OVERLAPS=10`<br/>
@@ -73,15 +74,18 @@ to draw axes: /vis/scene/add/axes 0 0 0 0.5 m (Draws axes at (x0, y0, z0) of giv
 
 15a. To convert the output file from ".ev" to a root file ".root" first you setup the Bank for evio2root to use. There are two perl scripts bank.pl and hit.pl which may need to be modified similar to step 8a.<br/>
 uncomment line 4 `#use lib ("$ENV{GEMC}/api/perl");` -> `use lib ("$ENV{GEMC}/api/perl");`<br/>
-comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");` then do<br/>  
+comment out line 5 `use lib ("$ENV{GEMC}/io");` -> `#use lib ("$ENV{GEMC}/io");`<br/>
+To build the bubble__bank.txt and bubble__hit.txt do<br/>  
 `bank.pl config.dat`<br/>
 `hit.pl config.dat`<br/>
-These two Perl scripts will create a "bubble__bank.txt" and "bubble__hit.txt" which set the Bank(s) to be published using the evio2root converter. Then to convert the out.ev to a root file do<br/>
+Then to convert the out.ev to a root file do<br/>
 `$BANKS/bin/evio2root -INPUTF=out.ev -B=bubble`<br/>
 which will generate a root file out.root. If you set up the Banks files correctly the root file should have a TTree named "bubble" with four leafs detId, kinE, pid, hitn. In addition the root file should have another TTree named "generated" which has leaves corresponding to the physical variables of the generated electrons.<br/>
 
-16a. Inside of the injectors directory is a ROOT macro named "bubbleFlux.C". By default it is set to open the ROOT file "out.root" and perform the analysis to determine the normalized number of gamma rays in the bubble cell. Modify the ROOT macro as needed and run by doing<br/>
-`root -X bubbleFlux.C`<br/>
+16a. Inside of the injectors directory is a ROOT macro named "bubbleFlux.C". This ROOT macro will make a plot of the photon energy spectrum and return the total number of gamma rays which entered detector 2 (by default the bubble cell) and the number of gamma rays in the final 100 KeV energy bins. Modify the ROOT macro as needed and run by opening root<br/>
+`root`<br/>
+then in the root prompt doing<br/>
+`.x bubbleFlux.C("<root file name>")`<br/>
 
 ## Running With The New Geometry (2020) <br/>
 
@@ -100,13 +104,14 @@ there should be several ply files and one gxml file.<br/>
 
 9b. Modify bubble_example.gcard do <br/>
 `nano bubble_example.gcard`<br/>
-The gcard holds most of the variables relevant to a beam simulation. On line 5 you can change the beam momentum values, where it has the following format<br/>
+The gcard holds most of the variables relevant to a beam simulation. On the line where "BEAM_P" is defined you can change the beam momentum values, where it has the following format<br/>
 `<option name="BEAM_P"     value"beam_particle, beam_momentum, beam_angle_theta, beam_angle_phi"/>`<br/>
 for example<br/>
 `<option name="BEAM_P"     value"e-, 8.00*MeV, -1.90*mrad, -3.42*mrad"/>`<br/>
-On line 6 you can define the beam spread (format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
-On line 7 you can define the beam vertex (format is `value="(x_pos, y_pos, z_pos)pos_unit"`)<br/>
-On line 12 you can define the name and location for the out.ev output file<br/>
+Looking at the gcard you should see several more options you can change or modify as needed.<br/> 
+The beam spread, format is `value="momentum_spread, beam_spread_angle_theta, beam_spread_angle_phi"`<br/>
+The beam vertex, format is `value="(x_pos, y_pos, z_pos)pos_unit"`<br/>
+Or the name and location for the out.ev output file<br/>
 
 10b. In order for GEMC to load the ply files double check that the gcard contains a line with<br/>
 `<detector name="cad/" factory="CAD"/>`<br/>
