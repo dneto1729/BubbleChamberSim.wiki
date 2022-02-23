@@ -1,7 +1,7 @@
 # For more info about the Experiment go to https://wiki.jlab.org/ciswiki/index.php/Bubble_Chamber
 
 Original code can be found here https://github.com/gemc/detectors <br/>
-The current directions can be found on the JLab wiki at https://wiki.jlab.org/ciswiki/index.php/Simulations_and_Backgrounds under the **gemc - Now (Fall 2015)** section. The below steps are a modification/update of those instructions.<br/>
+The older directions can be found on the JLab wiki at https://wiki.jlab.org/ciswiki/index.php/Simulations_and_Backgrounds under the **gemc - Now (Fall 2015)** section. The below steps are a modification/update of those instructions.<br/>
 
 Very much a work in progress!
 
