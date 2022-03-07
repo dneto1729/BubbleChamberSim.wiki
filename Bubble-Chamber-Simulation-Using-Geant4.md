@@ -90,7 +90,7 @@ then in the root prompt doing<br/>
 ## Running With The New Geometry (2020) <br/>
 
 6b. pull detector files from git via<br/>
-`git clone https://github.com/dneto1729/BubbleChamberSim`
+`git clone https://github.com/dneto1729/BubbleChamberSim.git`
 
 7b. At the moment, there are generating files for Python and Perl. For example, to generate the bubble__geometry.txt file do either<br/>
 `python geometry.py config.dat`<br/>
